@@ -1,0 +1,23 @@
+name: CI conector-promocoes-alimentos
+on:
+  push:
+    paths: ["conector-promocoes-alimentos/**", ".github/workflows/conector-promocoes.yml"]
+  pull_request:
+    paths: ["conector-promocoes-alimentos/**", ".github/workflows/conector-promocoes.yml"]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: conector-promocoes-alimentos
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: conector-promocoes-alimentos/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build

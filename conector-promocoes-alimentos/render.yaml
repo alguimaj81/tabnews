@@ -1,0 +1,43 @@
+# Blueprint do Render: https://render.com/docs/blueprint-spec
+# No painel do Render: New → Blueprint → escolha o repositório e informe o caminho
+# conector-promocoes-alimentos/render.yaml como "Blueprint Path".
+services:
+  - type: web
+    name: conector-promocoes-alimentos
+    runtime: node
+    rootDir: conector-promocoes-alimentos # o projeto está numa subpasta do repositório
+    plan: free # o plano free "dorme" após 15 min sem uso; use "starter" para evitar o atraso da primeira chamada
+    region: virginia
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      # Gere com: openssl rand -hex 32   (use só letras/números: o token vai na URL do conector)
+      - key: MCP_AUTH_TOKEN
+        sync: false
+      - key: CACHE_TTL_SECONDS
+        value: "900"
+      # Mercado Livre
+      - key: ML_ACCESS_TOKEN
+        sync: false
+      # Feeds RSS/Atom de promoções, separados por vírgula
+      - key: RSS_FEEDS
+        sync: false
+      # Lomadee
+      - key: LOMADEE_APP_TOKEN
+        sync: false
+      - key: LOMADEE_SOURCE_ID
+        sync: false
+      # Awin: URLs de feeds de produtos (CSV), separadas por vírgula
+      - key: AWIN_FEED_URLS
+        sync: false
+      # Amazon PA-API
+      - key: AMAZON_ACCESS_KEY
+        sync: false
+      - key: AMAZON_SECRET_KEY
+        sync: false
+      - key: AMAZON_PARTNER_TAG
+        sync: false
